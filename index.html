@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silsilah Multi-Pasangan Final & Stabil (Perbaikan Final Export)</title>
+    <style>
+        /* --- GAYA UMUM --- */
+        body { 
+            font-family: sans-serif; 
+            margin: 20px; 
+            background-color: #f4f4f4; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+        /* CONTAINER UNTUK TOMBOL BARU DI POJOK KIRI */
+        #toolbar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        #toolbar button, #addParentButton { 
+            padding: 8px 15px; 
+            font-size: 0.9em; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            border: 1px solid; 
+            transition: background-color 0.2s;
+        }
+        #addParentButton { 
+            border-color: #0056b3; 
+            background-color: #007bff; 
+            color: white; 
+            margin-bottom: 20px; 
+        }
+        #importButton {
+            background-color: #e0f7fa; 
+            border-color: #00bcd4;
+            color: #00bcd4;
+        }
+        #exportButton {
+            background-color: #fce4ec; 
+            border-color: #e91e63;
+            color: #e91e63;
+        }
+        /* PERBAIKAN LEBAR LAYAR */
+        #familyTreeContainer { 
+            overflow-x: auto; 
+            width: 100%; 
+            margin-top: 50px; /* Ruang untuk Toolbar */
+        }
+        /* Kontainer yang menampung semua node (Parent utama) */
+        .tree-wrapper {
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            min-width: fit-content; 
+            padding: 0 50px; 
+			transform-origin: top left;
+			transition: transform 0.2s ease;
+        }
+        /* BOX STYLES */
+        .person { 
+            border: 2px solid #333; 
+            border-radius: 12px; 
+            padding: 10px 15px; 
+            margin: 10px; 
+            text-align: center; 
+            background-color: #fff; 
+            position: relative; 
+            box-shadow: 2px 4px 6px rgba(0,0,0,0.1); 
+            min-width: 100px; 
+            z-index: 10; 
+            font-weight: bold; 
+            width: fit-content; 
+        }
+        .couple-box { 
+            border: 1px dashed #007bff; 
+            border-radius: 8px; 
+            padding: 8px 12px; 
+            margin: 5px 10px 15px; 
+            text-align: center; 
+            background-color: #e6f7ff; 
+            min-width: 120px; 
+            font-size: 0.9em; 
+            position: relative; 
+        }
+        /* BUTTON STYLES */
+        .add-button, .edit-button, .delete-button { 
+            display: inline-block; 
+            margin: 5px 2px 0; 
+            padding: 4px 7px; 
+            border: none; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            font-size: 0.7em; 
+            transition: background-color 0.2s; 
+        }
+        .add-button { background-color: #d4edda; color: #155724; }
+        .edit-button { background-color: #fff3cd; color: #856404; }
+        .delete-button { background-color: #f8d7da; color: #721c24; }
+        /* DIAGRAM STRUCTURE & GARIS PENGHUBUNG */
+        /* Kontainer Utama untuk satu orang dan semua pasangannya */
+        .person-partnerships-group { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            margin-bottom: 30px; 
+            position: relative; 
+            width: max-content; 
+        }
+        /* Garis vertikal di bawah orang utama menuju relasi pasangan/anak */
+        .person-partnerships-group > .person { margin-bottom: 0; padding-bottom: 10px; }
+        .person-partnerships-group > .person::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 15px; background-color: #333; z-index: 5;
+        }
+        /* Kontainer Pasangan (Semua unit hubungan horizontal) */
+        .partnerships-container { 
+            display: flex; 
+            justify-content: center; 
+            width: max-content; 
+            position: relative;
+            padding-top: 15px; 
+            margin: 0 auto; 
+        }
+        /* Garis Horizontal Pasangan */
+        .partnerships-container::before {
+            content: ''; position: absolute; top: 15px; left: 0; right: 0; 
+            height: 2px; background-color: #555; z-index: 1; 
+        }
+        /* Unit hubungan individu (Pasangan A - Pasangan B) */
+        .partnership-unit { 
+            display: flex; flex-direction: column; align-items: center; 
+            margin: 0 10px; 
+            position: relative; padding-top: 10px; 
+        }
+        /* Garis vertikal pendek yang menghubungkan garis horizontal Pasangan dengan couple-box/pasangan */
+        .partnership-unit::before {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 15px; background-color: #333; z-index: 2;
+        }
+        /* Kontainer Anak (garis anak di bawah couple-box) */
+        .child-container-wrapper {
+            margin-top: 20px; 
+            display: flex; 
+            justify-content: center;
+            width: 100%; 
+        }
+        /* CHILDREN CONTAINER (Tempat Garis Anak) */
+        .children-container { 
+            display: flex; 
+            justify-content: center; 
+            padding: 20px 0 0; 
+            position: relative; 
+            width: max-content; 
+        }
+        /* Garis Horizontal di atas Anak */
+        .children-container::after { 
+            content: ''; 
+            position: absolute; 
+            top: 20px; 
+            left: 0; 
+            right: 0; 
+            height: 2px; 
+            background-color: #555; 
+            z-index: 1; 
+        }
+        /* Garis Vertikal dari Couple Box ke Garis Horizontal Anak */
+        .children-container::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 2px; 
+            height: 20px; 
+            background-color: #333; 
+            z-index: 2; 
+        }
+        /* CHILD UNIT: Unit Anak individual */
+        .child-unit { 
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            position: relative; 
+            min-width: 140px; 
+            margin: 0 10px; 
+        }
+        /* Garis Vertikal dari Garis Horizontal Anak ke Kotak Anak */
+        .child-unit::before { 
+            content: ''; 
+            position: absolute; 
+            top: 20px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 2px; 
+            height: 10px; 
+            background-color: #333; 
+            z-index: 2; 
+        }
+        /* Pastikan person-partnerships-group di dalam child-unit tidak terlalu melebar */
+        .child-unit > .person-partnerships-group {
+            margin-top: 10px;
+            width: fit-content;
+        }
+		/* Tambah untuk collapse */
+		.collapsed > .partnerships-container {
+			display: none;
+		}
+		.collapsed > .child-container-wrapper {
+			display: none;
+		}
+		.person-photo {
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			object-fit: cover;
+			border: 2px solid #555;
+			margin-bottom: 6px;
+			background: #eee;
+		}
+		.photo-btn {
+			font-size: 0.65em;
+			padding: 2px 6px;
+			margin-top: 4px;
+			cursor: pointer;
+		}
+		.person-header {
+			display: grid;
+			font-size: 1.65em;
+			grid-template-columns: 70px 1fr;
+			align-items: center;
+			column-gap: 10px;
+		}
+		.person-actions {
+			display: flex;
+			justify-content: center;
+			gap: 6px;
+			flex-wrap: wrap;
+		}
+    </style>
+</head>
+<body>
+    <div id="toolbar">
+		<button onclick="zoomIn()"> ➕ </button>
+		<button onclick="zoomOut()"> ➖ </button>
+        <button id="importButton" onclick="document.getElementById('fileInput').click()">📥 Import Data (JSON)</button>
+        <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="importData(event)">
+        <button id="exportButton" onclick="exportData()">📤 Export Data (JSON)</button>
+		<button id="addParentButton" onclick="addInitialPerson()">Tambah Orang Awal</button>
+    </div>
+    <div id="familyTreeContainer">
+        <div class="tree-wrapper">
+        </div>
+    </div>
+    <script>
+		let zoomLevel = 1;
+		const MIN_ZOOM = 0.4;
+		const MAX_ZOOM = 2;
+
+		function applyZoom() {
+			document.querySelector(".tree-wrapper").style.transform =
+				`scale(${zoomLevel})`;
+		}
+
+		function zoomIn() {
+			zoomLevel = Math.min(MAX_ZOOM, zoomLevel + 0.1);
+			applyZoom();
+		}
+
+		function zoomOut() {
+			zoomLevel = Math.max(MIN_ZOOM, zoomLevel - 0.1);
+			applyZoom();
+		}
+        let familyTreeData = { people: [] };
+        const container = document.querySelector('.tree-wrapper'); 
+        const addButton = document.getElementById('addParentButton');
+        let nextId = 1;
+        function findPerson(people, id) {
+            for (const person of people) {
+                if (person.id === id) return person;
+                for (const partnership of person.partnerships || []) {
+                    if (partnership.partner && partnership.partner.id === id) return partnership.partner;
+                    if (partnership.children) {
+                        const found = findPerson(partnership.children, id);
+                        if (found) return found;
+                    }
+                    if (partnership.partner && partnership.partner.partnerships) {
+                        for (const p of partnership.partner.partnerships) {
+                            if (p.partner && p.partner.id === id && p.partner.id !== person.id) {
+                                return p.partner;
+                            }
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+        function findParentPartnership(people, childId) {
+            for (const person of people) {
+                for (const partnership of person.partnerships || []) {
+                    if (partnership.children && partnership.children.some(child => child.id === childId)) {
+                        return partnership;
+                    }
+                    if (partnership.children) {
+                        const foundPartnership = findParentPartnership(partnership.children, childId);
+                        if (foundPartnership) return foundPartnership;
+                    }
+                }
+            }
+            return null; 
+        }
+        function addInitialPerson() {
+            if (familyTreeData.people.length === 0) {
+                familyTreeData.people.push({
+                    id: nextId++,
+                    name: prompt("Nama Parent Awal:", "Marsiken"),
+                    partnerships: [],
+					collapsed: false,
+					photo: null
+                });
+                renderTree();
+                addButton.style.display = 'none';
+            }
+        }
+        function addPartner(personId) {
+            const person = findPerson(familyTreeData.people, personId);
+            if (!person) {
+                alert("Kesalahan: Orang tidak ditemukan.");
+                return;
+            }
+            const partnerName = prompt(`Masukkan nama pasangan baru untuk ${person.name}:`);
+            if (!partnerName) return;
+            const newPartner = {
+                id: nextId++,
+                name: partnerName,
+                partnerships: [],
+				collapsed: false,
+				photo: null
+            };
+            const newPartnership = {
+                partner: newPartner, 
+                children: [] 
+            };
+            person.partnerships.push(newPartnership);
+            newPartner.partnerships.push({
+                partner: person,
+                children: newPartnership.children 
+            });   
+            renderTree();
+        }
+        function addChild(personId, partnerId) {
+            const person = findPerson(familyTreeData.people, personId);
+            if (!person) return alert('Orang tidak ditemukan.');
+            const partner = findPerson(familyTreeData.people, partnerId);
+            if (!partner) return alert('Pasangan tidak ditemukan.');
+            
+            const childName = prompt(`Masukkan nama anak untuk ${person.name} & ${partner.name}:`);
+            if (!childName) return; 
+
+            const newChild = {
+                id: nextId++,
+                name: childName,
+                partnerships: [], 
+				collapsed: false,
+				photo: null
+            };
+            const partnership = person.partnerships.find(p => p.partner && p.partner.id === partnerId);
+            if (partnership) {
+                partnership.children.push(newChild);
+            }   
+            renderTree();
+        }
+        function editPerson(personId) {
+            const person = findPerson(familyTreeData.people, personId);
+            if (person) {
+                const newName = prompt(`Edit nama untuk ${person.name}:`, person.name);
+                if (newName) {
+                    person.name = newName;
+                    renderTree();
+                }
+            }
+        }
+        function deletePerson(personId) {
+            const person = findPerson(familyTreeData.people, personId);
+            if (!person) return;
+            if (!confirm(`Apakah Anda yakin ingin menghapus ${person.name}? Ini akan menghapus semua hubungannya dan keturunannya.`)) {
+                return;
+            }
+            const parentPartnership = findParentPartnership(familyTreeData.people, personId);
+            if (parentPartnership) {
+                 parentPartnership.children = parentPartnership.children.filter(child => child.id !== personId);
+            } else {
+                familyTreeData.people = familyTreeData.people.filter(p => p.id !== personId);
+                if (familyTreeData.people.length === 0) {
+                    addButton.style.display = 'block';
+                }
+            }
+            for (const partnership of person.partnerships || []) {
+                const partner = partnership.partner;
+                if (partner) {
+                    partner.partnerships = partner.partnerships.filter(p => p.partner.id !== personId);
+                }
+            }   
+            renderTree();
+        }
+        function exportData() {
+			function cleanData(people) {
+				if (!people) return [];
+				return people.map(person => {
+					const cleanPerson = { 
+						id: person.id, 
+						name: person.name,
+						partnerships: [],
+						photo: person.photo || null,
+						collapsed: person.collapsed || false
+					};
+					if (person.partnerships) {
+						person.partnerships.forEach(p => {
+							const cleanPartnership = {
+								partner: null,
+								children: cleanData(p.children)
+							};
+							if (p.partner) {
+								cleanPartnership.partner = {
+									id: p.partner.id,
+									name: p.partner.name,
+									photo: p.partner.photo || null,
+									collapsed: p.partner.collapsed || false
+								};
+							}
+							if (cleanPartnership.partner) {
+								cleanPerson.partnerships.push(cleanPartnership);
+							}
+						});
+					}
+					return cleanPerson;
+				});
+			}
+			const cleanedData = {
+				people: cleanData(familyTreeData.people)
+			};
+			const dataStr = JSON.stringify(cleanedData, null, 2);
+			const blob = new Blob([dataStr], { type: 'application/json' });
+			const url = URL.createObjectURL(blob);
+			
+			const a = document.createElement('a');
+			a.href = url;
+			a.download = 'family_tree_data.json';
+			document.body.appendChild(a);	
+			a.click();
+			document.body.removeChild(a);
+			URL.revokeObjectURL(url); 
+
+			setTimeout(() => {
+				alert("Data silsilah telah berhasil diunduh sebagai family_tree_data.json!");
+			}, 100); 
+		}
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    if (importedData && importedData.people) {
+                        familyTreeData = importedData;
+                        
+                        // Menemukan ID maksimum untuk mencegah konflik ID baru
+                        let maxId = 0;
+                        function findMaxId(people) {
+                            for (const person of people) {
+                                if (person.id > maxId) maxId = person.id;
+                                for (const partnership of person.partnerships || []) {
+                                    if (partnership.partner && partnership.partner.id > maxId) maxId = partnership.partner.id;
+                                    if (partnership.children) findMaxId(partnership.children);
+                                }
+                            }
+                        }
+                        findMaxId(familyTreeData.people);
+                        nextId = maxId + 1;
+
+                        renderTree();
+                        addButton.style.display = familyTreeData.people.length > 0 ? 'none' : 'block';
+                        alert("Data silsilah berhasil diimpor!");
+                    } else {
+                        throw new Error("Format data tidak valid.");
+                    }
+                } catch (error) {
+                    alert("Gagal mengimpor file. Pastikan itu adalah file JSON silsilah yang valid. Error: " + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+        function renderPerson(person) {
+			const icon = person.collapsed ? "▶" : "▼";
+			const photoHtml = person.photo
+			? `<img src="${person.photo}" class="person-photo">`
+			: `<div class="person-photo"></div>`;
+            return `
+                <div class="person" id="person-${person.id}">
+					<div class="person-header">
+					${photoHtml}
+                    ${person.name}
+					</div>
+					<button class="photo-btn" onclick="uploadPhoto(${person.id})">📷 Foto</button>
+					<br>
+					<div class="person-actions">
+						<button class="add-button" onclick="addPartner(${person.id})">➕ Pasangan</button>
+						<button class="edit-button" onclick="editPerson(${person.id})">✏️ Edit</button>
+						<button class="delete-button" onclick="deletePerson(${person.id})">🗑️ Hapus</button>
+						<button 
+							style="font-size:0.8em; margin-right:6px"
+							onclick="toggleCollapse(${person.id})">
+							${icon}
+						</button>
+					</div>
+                </div>
+            `;
+        }
+		function uploadPhoto(personId) {
+			const input = document.createElement("input");
+			input.type = "file";
+			input.accept = "image/*";
+			input.onchange = () => {
+				const file = input.files[0];
+				if (!file) return;
+
+				const reader = new FileReader();
+				reader.onload = () => {
+					const person = findPerson(familyTreeData.people, personId);
+					if (person) {
+						person.photo = reader.result; // base64
+						renderTree();
+					}
+				};
+				reader.readAsDataURL(file);
+			};
+			input.click();
+		}
+		function toggleCollapse(personId) {
+			const person = findPerson(familyTreeData.people, personId);
+			if (!person) return;
+
+			person.collapsed = !person.collapsed;
+			renderTree();
+		}
+        function renderChildrenGroup(children) {
+            if (!children || children.length === 0) return '';
+            
+            let html = `<div class="child-container-wrapper">`; 
+            html += `<div class="children-container">`; 
+            
+            children.forEach(child => {
+                html += `<div class="child-unit">`;
+                html += renderPersonPartnershipsGroup(child); 
+                html += `</div>`;
+            });   
+            html += `</div>`;
+            html += `</div>`; 
+            return html;
+        }
+        function renderPersonPartnershipsGroup(person) {
+            let html = `<div class="person-partnerships-group ${person.collapsed ? 'collapsed' : ''}">`;
+            html += renderPerson(person); 
+            if (person.partnerships && person.partnerships.length > 0) {
+                html += `<div class="partnerships-container">`;
+
+                person.partnerships.forEach(partnership => {
+                    const partner = partnership.partner;
+                    if (!partner) return;
+                    if (person.id < partner.id) {
+                        html += `<div class="partnership-unit">`;
+                        html += `<div class="couple-display">`;
+                        html += renderPerson(partner);
+                        html += `</div>`;
+                        html += `<div class="couple-box">
+                                Hubungan: ${person.name} & ${partner.name}
+                                <br>
+                                <button class="add-button" onclick="addChild(${person.id}, ${partner.id})">➕ Anak</button>
+                            </div>`;
+                        html += renderChildrenGroup(partnership.children);
+                        html += `</div>`; // End partnership-unit
+                    }
+                });
+                html += `</div>`; // End partnerships-container
+            }
+            html += `</div>`; // End person-partnerships-group
+            return html;
+        }
+        function renderTree() {
+            container.innerHTML = '';
+            familyTreeData.people.forEach(person => {
+                container.innerHTML += renderPersonPartnershipsGroup(person);
+            });
+        }
+        // --- INISIALISASI ---
+        renderTree();
+    </script>
+</body>
+</html>

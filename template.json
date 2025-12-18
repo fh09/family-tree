@@ -1,0 +1,771 @@
+{
+  "people": [
+    {
+      "id": 1,
+      "name": "Marsiken",
+      "partnerships": [
+        {
+          "partner": {
+            "id": 2,
+            "name": "RABU'A"
+          },
+          "children": [
+            {
+              "id": 3,
+              "name": "MARHONNA ( 1 )",
+              "partnerships": [
+                {
+                  "partner": {
+                    "id": 7,
+                    "name": "MOTEREP"
+                  },
+                  "children": [
+                    {
+                      "id": 8,
+                      "name": "SAANAH (1)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 13,
+                            "name": "MARNIDIN"
+                          },
+                          "children": [
+                            {
+                              "id": 38,
+                              "name": "MUHYI (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 39,
+                              "name": "HASAN (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 40,
+                              "name": "SAMSUL (3)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 9,
+                      "name": "SAHLIN (2)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 14,
+                            "name": "MARLASEM"
+                          },
+                          "children": [
+                            {
+                              "id": 41,
+                              "name": "HOSNAN (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 42,
+                              "name": "YULI (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 43,
+                              "name": "ERWIN (3)",
+                              "partnerships": []
+                            }
+                          ]
+                        },
+                        {
+                          "partner": {
+                            "id": 15,
+                            "name": "HATIYAH"
+                          },
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": 10,
+                      "name": "SAADAH (3)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 16,
+                            "name": "MARTAK"
+                          },
+                          "children": [
+                            {
+                              "id": 44,
+                              "name": "MATDEWI (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 45,
+                              "name": "MARTI (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 46,
+                              "name": "MARNA (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 47,
+                              "name": "GUFRON (4)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 11,
+                      "name": "SANIYAH (4)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 17,
+                            "name": "KERTO"
+                          },
+                          "children": [
+                            {
+                              "id": 48,
+                              "name": "MOKMINA (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 49,
+                              "name": "HOSEIRI (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 50,
+                              "name": "FATMAWATI (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 51,
+                              "name": "HOSEINAH (4)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 52,
+                              "name": "MOH HAWI (5)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 53,
+                              "name": "RISKI (6)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 54,
+                              "name": "RONI (7)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 55,
+                              "name": "NUR (8)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 56,
+                              "name": "NITA (9)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 12,
+                      "name": "HAPUS (5)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 18,
+                            "name": "LAHMA"
+                          },
+                          "children": [
+                            {
+                              "id": 57,
+                              "name": "AMOL (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 58,
+                              "name": "ISMIATI (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 59,
+                              "name": "ANIS (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 60,
+                              "name": "ROFIKI (4)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 61,
+                              "name": "MASLAH (5)",
+                              "partnerships": []
+                            }
+                          ]
+                        },
+                        {
+                          "partner": {
+                            "id": 19,
+                            "name": "MARWAH"
+                          },
+                          "children": [
+                            {
+                              "id": 62,
+                              "name": "SAFA (1)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 4,
+              "name": "MATDERI ( 2 )",
+              "partnerships": [
+                {
+                  "partner": {
+                    "id": 20,
+                    "name": "ISA"
+                  },
+                  "children": []
+                },
+                {
+                  "partner": {
+                    "id": 21,
+                    "name": "SATTIYAH"
+                  },
+                  "children": [
+                    {
+                      "id": 24,
+                      "name": "MARSIDI (1)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 63,
+                            "name": "ASISAH"
+                          },
+                          "children": [
+                            {
+                              "id": 64,
+                              "name": "FAHMI (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 65,
+                              "name": "FARIS (2)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 25,
+                      "name": "TUMMIYEH (2)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 66,
+                            "name": "ASMO'E"
+                          },
+                          "children": [
+                            {
+                              "id": 67,
+                              "name": "ROYHAN (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 68,
+                              "name": "LILIS (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 69,
+                              "name": "ERLAN (3)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "name": "MARDAS ( 3 )",
+              "partnerships": [
+                {
+                  "partner": {
+                    "id": 22,
+                    "name": "SATTIYAH"
+                  },
+                  "children": [
+                    {
+                      "id": 26,
+                      "name": "MASIDEH (1)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 70,
+                            "name": "DEHLAWI"
+                          },
+                          "children": [
+                            {
+                              "id": 71,
+                              "name": "MUHRI (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 72,
+                              "name": "MATDURI (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 73,
+                              "name": "MONDET (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 74,
+                              "name": "MUS (4)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 75,
+                              "name": "UMAR (5)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 27,
+                      "name": "MAINNAH (2)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 76,
+                            "name": "SIDIN"
+                          },
+                          "children": [
+                            {
+                              "id": 77,
+                              "name": "SISEH (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 78,
+                              "name": "SIMAH (2)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 28,
+                      "name": "MAWEH (3)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 79,
+                            "name": "MOJIB"
+                          },
+                          "children": [
+                            {
+                              "id": 80,
+                              "name": "NUR HAKIKI (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 81,
+                              "name": "SOFI (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 82,
+                              "name": "NAIRA (3)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 29,
+                      "name": "MARDUN (4)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 83,
+                            "name": "MUS"
+                          },
+                          "children": [
+                            {
+                              "id": 84,
+                              "name": "AISYAH (1)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 6,
+              "name": "MARDIMAH ( 4 )",
+              "partnerships": [
+                {
+                  "partner": {
+                    "id": 23,
+                    "name": "RILLA"
+                  },
+                  "children": [
+                    {
+                      "id": 30,
+                      "name": "SAIBAH (1)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 85,
+                            "name": "HODALI"
+                          },
+                          "children": [
+                            {
+                              "id": 93,
+                              "name": "SIPUL (1)",
+                              "partnerships": [
+                                {
+                                  "partner": {
+                                    "id": 98,
+                                    "name": "SITI"
+                                  },
+                                  "children": [
+                                    {
+                                      "id": 99,
+                                      "name": "IRFAN (1)",
+                                      "partnerships": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": 94,
+                              "name": "ERIK (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 95,
+                              "name": "HOLIK (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 96,
+                              "name": "MUSLIMAH (4)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 97,
+                              "name": "HOSLAH (5)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 31,
+                      "name": "PAKU (2)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 86,
+                            "name": "RIYAH"
+                          },
+                          "children": [
+                            {
+                              "id": 100,
+                              "name": "SYAIFULLAH (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 101,
+                              "name": "ROHMAH (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 102,
+                              "name": "SAMSUL (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 103,
+                              "name": "FAISEH (4)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 104,
+                              "name": "UMMUH (5)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 105,
+                              "name": "MATUS (6)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 106,
+                              "name": "SAID (7)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 32,
+                      "name": "SAMSUDIN (3)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 87,
+                            "name": "SUBAH"
+                          },
+                          "children": [
+                            {
+                              "id": 107,
+                              "name": "ABD KODIR (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 108,
+                              "name": "RUKAYYAH (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 109,
+                              "name": "ABD ROHMAN (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 110,
+                              "name": "SUHA (4)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 111,
+                              "name": "WEROH (5)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 112,
+                              "name": "HOTIM (6)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 33,
+                      "name": "NA'AH (4)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 88,
+                            "name": "MAT SALEH"
+                          },
+                          "children": [
+                            {
+                              "id": 113,
+                              "name": "ABD GOFUR (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 114,
+                              "name": "ABD SUHUD (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 115,
+                              "name": "FUAD (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 116,
+                              "name": "MAANNASIN (4)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 117,
+                              "name": "NAFILIA RAHIM (5)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 118,
+                              "name": "BAGUS (6)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 34,
+                      "name": "MOJIB (5)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 89,
+                            "name": "MAWEH"
+                          },
+                          "children": [
+                            {
+                              "id": 130,
+                              "name": "NUR HAKIKI (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 131,
+                              "name": "SOFI (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 132,
+                              "name": "NAIRA (3)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 35,
+                      "name": "LAHMA (6)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 90,
+                            "name": "HAPUS"
+                          },
+                          "children": [
+                            {
+                              "id": 125,
+                              "name": "AMOL (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 126,
+                              "name": "ISMIATI (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 127,
+                              "name": "ANIS (3)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 128,
+                              "name": "ROFIKI (4)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 129,
+                              "name": "MASLAH (5)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 36,
+                      "name": "MAKRUF (7)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 91,
+                            "name": "MUTMAINNAH"
+                          },
+                          "children": [
+                            {
+                              "id": 119,
+                              "name": "SIITI NUR AISAH (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 120,
+                              "name": "MUHAMMAD (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 121,
+                              "name": "FATIMAH (3)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 37,
+                      "name": "HASIB (8)",
+                      "partnerships": [
+                        {
+                          "partner": {
+                            "id": 92,
+                            "name": "MASRURIYAH"
+                          },
+                          "children": [
+                            {
+                              "id": 122,
+                              "name": "ALBAR (1)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 123,
+                              "name": "HAFIS (2)",
+                              "partnerships": []
+                            },
+                            {
+                              "id": 124,
+                              "name": "FAQIH (3)",
+                              "partnerships": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
